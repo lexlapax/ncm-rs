@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "about": "Dual-platform phase gate workflow for ncm-rs: within every phase, complete Linux/CUDA implementation and validation first (tools/check.sh --cuda + real GPU evidence), then macOS/MLX (tools/check.sh --mlx + real Metal evidence), publish the dual-platform report, and obtain explicit approval before tagging/releasing.",
+  "guards": {
+    "default_approval_scope": "release"
+  },
+  "initial": "phase_scoped",
+  "states": {
+    "phase_scoped": {
+      "read": [
+        "AGENTS.md",
+        "repostate/context-map.md",
+        "upstream.toml"
+      ],
+      "on": {
+        "BEGIN_LINUX_CUDA": { "target": "linux_cuda_working", "actions": ["record_context"] },
+        "PAUSE": { "target": "paused", "actions": ["record_context"] }
+      }
+    },
+    "linux_cuda_working": {
+      "on": {
+        "LINUX_CUDA_GATE_PASSED": { "target": "macos_mlx_working", "actions": ["record_context"] },
+        "PAUSE": { "target": "paused", "actions": ["record_context"] }
+      }
+    },
+    "macos_mlx_working": {
+      "on": {
+        "MACOS_MLX_GATE_PASSED": { "target": "dual_platform_report", "actions": ["record_context"] },
+        "REGRESSION_ON_CUDA": "linux_cuda_working",
+        "PAUSE": { "target": "paused", "actions": ["record_context"] }
+      }
+    },
+    "dual_platform_report": {
+      "on": {
+        "REPORT_PUBLISHED": { "target": "awaiting_release_auth", "actions": ["record_context"] },
+        "FINISH_WITHOUT_RELEASE": "done"
+      }
+    },
+    "awaiting_release_auth": {
+      "pause": true,
+      "on": {
+        "RELEASE_APPROVED": [
+          { "guard": "has_approval_receipt", "target": "done" },
+          { "target": "awaiting_release_auth" }
+        ],
+        "DEFER_RELEASE": "done"
+      }
+    },
+    "paused": {
+      "pause": true,
+      "on": {
+        "RESUME_LINUX": "linux_cuda_working",
+        "RESUME_MLX": "macos_mlx_working"
+      }
+    },
+    "done": {
+      "terminal": true,
+      "on": {
+        "NEW_PHASE": { "target": "phase_scoped", "actions": ["clear_runtime_context"] }
+      }
+    }
+  }
+}

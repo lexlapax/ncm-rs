@@ -1,0 +1,16 @@
+# Transition snapshot for ncm-rs (cluster: engineering)
+initial: triage
+
+[done] [terminal]
+  NEW_CHECK: -> triage / clear_runtime_context
+[linux_cuda_parity]
+  CUDA_PARITY_PASSED: -> macos_mlx_parity / record_context
+  REJECT_CANDIDATE: -> done
+[macos_mlx_parity]
+  MLX_PARITY_PASSED: -> pin_updated / record_context
+  REJECT_CANDIDATE: -> done
+[pin_updated]
+  REPORT_PUBLISHED: -> done
+[triage]
+  NO_PIN_CHANGE: -> done
+  QUALIFY_CANDIDATE: -> linux_cuda_parity / record_context

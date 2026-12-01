@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "repo": "ncm-rs",
+  "extends": "cluster:engineering@1",
+  "about": "Workflow statechart for ncm-rs (public Rust Next-Concept Modeling with CUDA and MLX backends; enforces Linux/CUDA-first then macOS/MLX dual-platform phase gates and upstream parity discipline).",
+  "policy": {
+    "visibility": "public",
+    "privacy": "general",
+    "worktree_required": false,
+    "default_branch": "main",
+    "attribution_scan": true
+  },
+  "guards": {
+    "checks": [
+      "python3 repostate/repostate.py verify"
+    ],
+    "forbidden_public_patterns": [
+      "(?!example\\.ts\\.net)[a-z0-9-]+\\.[a-z0-9-]+\\.ts\\.net",
+      "-----BEGIN (OPENSSH|RSA|EC|PRIVATE) KEY-----"
+    ],
+    "default_approval_scope": "release"
+  }
+}

@@ -1,0 +1,24 @@
+# Transition snapshot for ncm-rs (cluster: engineering)
+initial: phase_scoped
+
+[awaiting_release_auth]
+  DEFER_RELEASE: -> done
+  RELEASE_APPROVED: [has_approval_receipt] -> done | -> awaiting_release_auth
+[done] [terminal]
+  NEW_PHASE: -> phase_scoped / clear_runtime_context
+[dual_platform_report]
+  FINISH_WITHOUT_RELEASE: -> done
+  REPORT_PUBLISHED: -> awaiting_release_auth / record_context
+[linux_cuda_working]
+  LINUX_CUDA_GATE_PASSED: -> macos_mlx_working / record_context
+  PAUSE: -> paused / record_context
+[macos_mlx_working]
+  MACOS_MLX_GATE_PASSED: -> dual_platform_report / record_context
+  PAUSE: -> paused / record_context
+  REGRESSION_ON_CUDA: -> linux_cuda_working
+[paused]
+  RESUME_LINUX: -> linux_cuda_working
+  RESUME_MLX: -> macos_mlx_working
+[phase_scoped]
+  BEGIN_LINUX_CUDA: -> linux_cuda_working / record_context
+  PAUSE: -> paused / record_context

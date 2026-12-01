@@ -48,7 +48,7 @@ Phase 6 (`v0.3.0` candidate, [docs/PHASE6.md](../PHASE6.md)) is complete and ver
 model-load SHA-256 / streaming RSS optimization (`ee8769f`) are complete and verified on both CUDA
 and Metal. See the [Phase 5 final audit](2026-11-20-phase5-audit/phase5-final-audit-v1.md), the
 [cross-phase gap audit](2026-11-20-phase5-audit/cross-phase-gap-audit-v1.md), and the
-[current context map](../../agent-context-map.md). Historical Step 1 interim reports below retain
+[current context map](../../repostate/context-map.md). Historical Step 1 interim reports below retain
 their original point-in-time status notes.
 
 | Report | Scope | Status and limits |

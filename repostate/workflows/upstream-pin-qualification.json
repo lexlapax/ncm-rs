@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "about": "Upstream pin qualification workflow for ncm-rs: triage upstream watcher alert -> qualify parity on Linux/CUDA -> qualify parity on macOS/MLX -> advance upstream.toml pin and publish qualification report.",
+  "initial": "triage",
+  "states": {
+    "triage": {
+      "read": [
+        "upstream.toml",
+        "repostate/context-map.md"
+      ],
+      "on": {
+        "QUALIFY_CANDIDATE": { "target": "linux_cuda_parity", "actions": ["record_context"] },
+        "NO_PIN_CHANGE": "done"
+      }
+    },
+    "linux_cuda_parity": {
+      "on": {
+        "CUDA_PARITY_PASSED": { "target": "macos_mlx_parity", "actions": ["record_context"] },
+        "REJECT_CANDIDATE": "done"
+      }
+    },
+    "macos_mlx_parity": {
+      "on": {
+        "MLX_PARITY_PASSED": { "target": "pin_updated", "actions": ["record_context"] },
+        "REJECT_CANDIDATE": "done"
+      }
+    },
+    "pin_updated": {
+      "on": {
+        "REPORT_PUBLISHED": "done"
+      }
+    },
+    "done": {
+      "terminal": true,
+      "on": {
+        "NEW_CHECK": { "target": "triage", "actions": ["clear_runtime_context"] }
+      }
+    }
+  }
+}

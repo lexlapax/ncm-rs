@@ -2,7 +2,7 @@
 
 ## Start here; load context lazily
 
-1. Read [agent-context-map.md](agent-context-map.md) before planning or editing.
+1. Read [repostate/context-map.md](repostate/context-map.md) and run `python3 repostate/repostate.py status` before planning or editing. `repostate/repostate.py` is self-contained inside this repo and tracks dual-platform phase gates (`repostate/workflows/dual-platform-phase.json`), upstream pin qualification (`repostate/workflows/upstream-pin-qualification.json`), and pre-commit guards.
 2. Inspect `git status` and the files relevant to the task. Preserve unrelated work.
 3. Follow the map's links only as needed; do not load every design document by default.
 4. If instructions conflict or the map is stale, inspect the actual source and ask
@@ -47,10 +47,10 @@ merely to hide a failure. Distinguish upstream behavior from documented referenc
 
 ## Before EVERY commit (including amend/fixup)
 
-1. Update **agent-context-map.md in the same commit** with current state, changed
+1. Update **repostate/context-map.md in the same commit** with current state, changed
    areas, checks actually run, blockers, decisions and next actions. Keep it concise;
    link durable details instead of copying them. Update it even for docs-only work.
-2. Run the appropriate checks and inspect the staged diff for scope, secrets,
+2. Run the appropriate checks (including `python3 repostate/repostate.py verify`) and inspect the staged diff for scope, secrets,
    accidental artifacts and misleading status claims.
 3. Confirm the staged context-map update is present. Never commit without it.
 4. Commit/push only within the user's authorization; avoid force-push or rewriting

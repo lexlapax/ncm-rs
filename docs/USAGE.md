@@ -6,7 +6,7 @@ from fresh clones: the 15 Linux blocks at `c63b205` ([Linux fresh-clone replay](
 and the macOS/MLX blocks at `88d2956` ([macOS fresh-clone replay](results/2026-11-19-phase5-cli/macos-guide-fresh-clone-v1.md)).
 The approved Sudoku medium/hard provenance-only re-exports retain their recorded provenance
 differences from the original Phase 3 exports ([export investigation](results/2026-11-19-phase5-cli/linux-export-repro-v1.md)).
-See the [current state](../agent-context-map.md).
+See the [current state](../repostate/context-map.md).
 
 Production inference is Rust plus native CUDA/cuDNN or MLX. Python and network access below are
 for **offline preparation only**. No model weights, evaluation data or native binaries are in Git.
