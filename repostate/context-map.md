@@ -1,10 +1,12 @@
 # Agent context map
 
-Last updated: 2026-12-02 UTC. Read first; load linked context lazily. Keep this file short:
+Last updated: 2026-12-08 UTC. Read first; load linked context lazily. Keep this file short:
 current state, decisions, blockers and next actions. Put durable evidence in `docs/results/`.
 The full pre-compaction history is archived in [docs/history/context-map-2026-11-18.md](../docs/history/context-map-2026-11-18.md).
 
 ## Current state
+
+- **repostate engine 1.9.4 (2026-12-08):** re-vendored public-safe `repostate/repostate.py` (1.8.0 -> 1.9.4) and `repostate/vendor.json`; `repostate/cluster.json` unchanged. Workflow tooling only; no Rust or GPU code changed. Checks: `python3 repostate/repostate.py verify` and `repostate vendor --public --check`.
 
 - **repostate engine 1.8.0 (2026-12-02):** re-vendored public-safe `repostate/repostate.py` (1.6.0 → 1.8.0) and `repostate/vendor.json`; `repostate/cluster.json` unchanged. Workflow tooling only; no Rust or GPU code changed. Checks: `python3 repostate/repostate.py verify`, `repostate vendor --public --check` and `sh .githooks/pre-commit`.
 
